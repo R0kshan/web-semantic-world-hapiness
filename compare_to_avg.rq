@@ -1,0 +1,64 @@
+PREFIX rdf: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX geo: <http://www.mindswap.org/2003/owl/geo/geoFeatures20040307.owl#>
+PREFIX head: <https://www.kaggle.com/unsdsn/world-happiness#>
+PREFIX rank: <http://dbpedia.org/ontology/rank#>
+PREFIX op: <http://environment.data.gov.au/def/op#>
+PREFIX dbo:  <http://dbpedia.org/ontology/>
+PREFIX dbpa:  <http://dbpedia.org/page/>
+
+
+SELECT ?countryName ?avgStatus (COUNT( DISTINCT (?tsunami)) AS ?countTsu) (count(distinct (?eruption)) as ?countVol)
+from <tsunami.ttl>
+from <happiness.ttl>
+from <volcano.ttl>
+WHERE{
+{
+  SELECT (avg(?aSum) as ?worldAvg)
+  WHERE {
+    ?country dbo:country ?countryName;
+             dbo:year "2015";
+             op:happinessScore ?score2015.
+
+    ?country2 dbo:country ?countryName;
+              dbo:year "2016";
+              op:happinessScore ?score2016.
+
+    ?country3 dbo:country ?countryName;
+              dbo:year "2017";
+              op:happinessScore ?score2017.
+
+    bind(((xsd:decimal(?score2015)+xsd:decimal(?score2016)+xsd:decimal(?score2017))/3) as ?aSum).
+  }
+}
+?country dbo:country ?countryName;
+         dbo:year "2015";
+         op:happinessScore ?score2015.
+
+?country2 dbo:country ?countryName;
+          dbo:year "2016";
+          op:happinessScore ?score2016.
+
+?country3 dbo:country ?countryName;
+          dbo:year "2017";
+          op:happinessScore ?score2017.
+
+bind(((xsd:decimal(?score2015)+xsd:decimal(?score2016)+xsd:decimal(?score2017))/3) as ?aSum).
+bind(if(?aSum < ?worldAvg,"under","above") as ?avgStatus).
+
+?tsunami a dbpa:Tsunami;
+         dbo:country ?countryTsu.
+
+FILTER (lcase(str(?countryTsu)) = lcase(str(?countryName))).
+
+
+OPTIONAL{
+  ?eruption a dbo:number;
+  dbo:country ?countryErupt.
+
+  FILTER (lcase(str(?countryErupt)) = lcase(str(?countryName))).
+}
+
+}
+GROUP BY ?countryName ?avgStatus
+ORDER BY desc(?countTsu)

@@ -1,0 +1,55 @@
+@prefix void: <http://rdfs.org/ns/void#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:WorldHappiness 	a 						void:Dataset ;
+                	dcterms:title	 		"World Happiness";
+                	dcterms:description		"World happiness ranking of the differents countries for the years : 2015, 2016 and 2017";
+                	foaf:homepage   		<https://www.kaggle.com/unsdsn/world-happiness>;
+					dcterms:contributor		:UnivNantes;
+					dcterms:creator 		:UNSDSN;
+					dcterms:publisher 		:RoxaneMarechal;
+					dcterms:publisher 		:StellaPagot;
+					dcterms:created 		“2019-11-19”^^xsd:date;
+					dcterms:license     	<http://www.opendatacommons.org/licenses/pddl/>;
+					void:feature        	<http://www.w3.org/ns/formats/Turtle>;
+					void:triples 			5991;
+					void:exampleResource	<http://dbpedia.org/ontology/country/Norway>;
+					void:vocabulary 		<http://dbpedia.org/ontology>;
+					void:vocabulary 		<http://dbpedia.org/ontology/head>;
+					void:vocabulary	 		<http://dbpedia.org/ontology/rank>;
+					void:vocabulary			<http://environment.data.gov.au/def/op>.
+
+:WorldHappiness_Tsunami_Eruption 	a 					void:Linkset;
+									void:target 		:WorldHappiness;
+									void:target			:Tsunami;
+									void:target			:Eruption;
+									void:linkPredicate	owl:sameAs .
+
+:UnivNantes		a				foaf:Organization;
+				rdfs:label		“University of Nantes”;
+				foaf:homepage	<http://www.univ-nantes.fr> .
+
+:UNSDSN			a				foaf:Organization;
+				rdfs:label		“University of Nantes”;
+				foaf:homepage	<http://unsdsn.org/> .
+
+:RoxaneMarechal		a			foaf:Person;
+					rdfs:label	“Roxane Maréchal”;
+					foaf:mbox   <roxane.marechal@etu.univ-nantes.fr>.
+
+:StellaPagot		a			foaf:Person;
+					rdfs:label	“Stella Pagot”;
+					foaf:mbox   <stella.pagot@etu.univ-nantes.fr>.
+
+
+
+
+
+			
+			
+
+

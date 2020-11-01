@@ -1,0 +1,34 @@
+PREFIX dbo:  <http://dbpedia.org/ontology/>
+PREFIX rdf: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX head: <https://www.kaggle.com/unsdsn/world-happiness#>
+PREFIX rank: <http://dbpedia.org/ontology/rank#>
+PREFIX op: <http://environment.data.gov.au/def/op#>
+
+SELECT ?countryName ?rank2015 ?rank2016 ?rank2017
+FROM <file:happiness.ttl>
+FROM NAMED <file:happiness.ttl>
+WHERE{
+    ?country dbo:country ?countryName.
+    GRAPH<file:happiness.ttl> {
+            ?country2015 dbo:year "2015";
+                    dbo:country ?countryName2015;
+                    rank:happinessRank ?rank2015.
+    }
+    .FILTER (?countryName = ?countryName2015).
+    GRAPH<file:happiness.ttl> {
+            ?country2016 dbo:year "2016";
+                    dbo:country ?countryName2016;
+                    rank:happinessRank ?rank2016.
+    }
+    .FILTER (?countryName = ?countryName2016).
+    GRAPH<file:happiness.ttl> {
+            ?country2017 dbo:year "2017";
+                    dbo:country ?countryName2017;
+                    rank:happinessRank ?rank2017.
+    }
+    .FILTER (?countryName = ?countryName2017)
+} 
+GROUP BY ?countryName ?rank2015 ?rank2016 ?rank2017
+order by asc(xsd:decimal(?rank2015))
+LIMIT 10
